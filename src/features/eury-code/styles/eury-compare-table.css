@@ -1,0 +1,99 @@
+/* Eury Code compare — bd lunox site only (`.site-page`). Int marketing uses component Tailwind. */
+.site-page #compare .eury-compare-shell {
+  overflow: hidden;
+  border-radius: 1rem;
+  isolation: isolate;
+}
+
+.site-page #compare .eury-compare-table {
+  width: 100%;
+  min-width: 0;
+}
+
+.site-page #compare .eury-compare-head,
+.site-page #compare .eury-compare-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1fr);
+  column-gap: 0.375rem;
+  padding: 0.75rem 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .site-page #compare .eury-compare-head,
+  .site-page #compare .eury-compare-row {
+    column-gap: 0.5rem;
+    padding: 1rem 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .site-page #compare .eury-compare-head,
+  .site-page #compare .eury-compare-row {
+    padding: 1.125rem 1.5rem;
+  }
+}
+
+.site-page #compare .eury-compare-head {
+  border-radius: 1rem 1rem 0 0;
+  background: #e4e2dc;
+  border-bottom: none;
+}
+
+.site-page #compare .eury-compare-col-feature {
+  text-align: left;
+  padding-right: 0.5rem;
+}
+
+.site-page #compare .eury-compare-col-them {
+  text-align: center;
+}
+
+.site-page #compare .eury-compare-col-us {
+  text-align: center;
+}
+
+.site-page #compare .eury-compare-head .eury-compare-col-feature {
+  color: var(--ink);
+}
+
+.site-page #compare .eury-compare-head .eury-compare-col-them {
+  color: color-mix(in srgb, var(--ink) 70%, var(--ink-muted));
+}
+
+.site-page #compare .eury-compare-head .eury-compare-col-us {
+  color: var(--accent);
+}
+
+.site-page #compare .eury-compare-row .eury-compare-col-us,
+.site-page #compare .eury-compare-row .eury-compare-us {
+  background-color: color-mix(in srgb, var(--accent) 4%, transparent);
+}
+
+.site-page #compare .eury-compare-row:last-child {
+  border-radius: 0 0 1rem 1rem;
+}
+
+.site-page #compare .eury-compare-row {
+  background-color: transparent;
+  transition:
+    background-color 0.28s var(--ease-soft, ease),
+    background-image 0.28s var(--ease-soft, ease);
+}
+
+.site-page #compare .eury-compare-row:hover {
+  background-color: #f7f5f2;
+  background-image: none;
+}
+
+.site-page #compare .eury-compare-us {
+  border-radius: 12px;
+  padding: 0.25rem 0.5rem;
+}
+
+.site-page #compare .eury-compare-check {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-page #compare .eury-compare-row:hover .eury-compare-check {
+  transform: scale(1.2);
+}
