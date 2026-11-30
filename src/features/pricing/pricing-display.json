@@ -1,0 +1,39 @@
+{
+  "yearlyDiscountPercent": 5,
+  "bn": {
+    "currency": "৳",
+    "enterpriseSeats": {
+      "min": 3,
+      "default": 3,
+      "max": 50
+    },
+    "plans": {
+      "free": 0,
+      "student": 149,
+      "standard": 499,
+      "pro": 999,
+      "pro-plus": 1999,
+      "ultra": 1999,
+      "teams": 900,
+      "enterprise": 0
+    }
+  },
+  "en": {
+    "currency": "$",
+    "enterpriseSeats": {
+      "min": 3,
+      "default": 3,
+      "max": 50
+    },
+    "plans": {
+      "free": 0,
+      "student": 149,
+      "standard": 499,
+      "pro": 999,
+      "pro-plus": 1999,
+      "ultra": 1999,
+      "teams": 900,
+      "enterprise": 0
+    }
+  }
+}
