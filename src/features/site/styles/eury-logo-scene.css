@@ -1,0 +1,150 @@
+/* Mirrors public/eury-logo-scene.html — hero uses .embed to drop page backdrop only */
+.eury-logo-scene.scene {
+  --bg: #05060d;
+  --bg-2: #0a0d1c;
+  --ink: #c6c9da;
+  --glow: rgba(44, 74, 184, 0.42);
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--ink);
+  background:
+    radial-gradient(70% 75% at 50% 48%, rgba(26, 44, 120, 0.36), transparent 74%),
+    linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 70%);
+}
+
+.eury-logo-scene.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(150, 172, 235, 0.2) 1px, transparent 1.6px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 48%, #000 0%, rgba(0, 0, 0, 0.3) 45%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 48%, #000 0%, rgba(0, 0, 0, 0.3) 45%, transparent 75%);
+  opacity: 0.5;
+}
+
+.eury-logo-scene.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 47%, transparent 55%, rgba(2, 3, 8, 0.62) 100%);
+}
+
+.eury-logo-scene.scene.embed {
+  background: transparent !important;
+  min-height: 0;
+  isolation: auto;
+}
+
+.eury-logo-scene.scene.embed::before,
+.eury-logo-scene.scene.embed::after,
+.eury-logo-scene.scene.embed .glow {
+  display: none !important;
+}
+
+.eury-logo-scene.scene.logo-only .motion {
+  display: none !important;
+}
+
+.eury-logo-scene .glow {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 48%;
+  width: min(120vh, 120vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background: radial-gradient(closest-side, var(--glow), rgba(44, 74, 184, 0.12) 55%, transparent 100%);
+  animation: eury-scene-breathe 9s ease-in-out infinite alternate;
+}
+
+@keyframes eury-scene-breathe {
+  from {
+    opacity: 0.62;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+.eury-logo-scene canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+}
+
+.eury-logo-scene .fallback {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 48%;
+  width: min(40vw, 220px);
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 18px 40px rgba(30, 60, 160, 0.45));
+}
+
+.eury-logo-scene.scene.nogl .fallback {
+  display: block;
+}
+
+.eury-logo-scene.scene.nogl canvas {
+  display: none;
+}
+
+.eury-logo-scene .motion {
+  position: absolute;
+  z-index: 100;
+  pointer-events: auto;
+  isolation: isolate;
+  left: max(16px, env(safe-area-inset-left, 0px));
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  appearance: none;
+  border: 1px solid rgba(147, 165, 209, 0.22);
+  background: rgba(8, 12, 28, 0.6);
+  color: var(--ink);
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.eury-logo-scene .motion:hover {
+  background: rgba(20, 30, 70, 0.75);
+  border-color: rgba(147, 165, 209, 0.45);
+}
+
+.eury-logo-scene .motion:focus-visible {
+  outline: 2px solid #9bb8ff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eury-logo-scene .glow {
+    animation: none;
+  }
+}
